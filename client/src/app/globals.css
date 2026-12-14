@@ -1,0 +1,44 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0a0c11;
+  --color-surface: #131720;
+  --color-surface-2: #1b2130;
+  --color-border: #272f40;
+  --color-fg: #eceef3;
+  --color-muted: #9ba4b6;
+  --color-accent: #f43f5e;
+  --color-accent-hover: #fb7185;
+  --color-gold: #fbbf24;
+  --color-ok: #34d399;
+
+  /* System UI fonts: no web-font download competing with the LCP image, no swap. */
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+}
+
+/* Horizontal rows: keep scrolling, hide the bar. */
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
